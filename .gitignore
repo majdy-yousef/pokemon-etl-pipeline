@@ -1,0 +1,6 @@
+Python cache
+pycache/
+*.py[cod]
+
+PyCharm
+.idea/

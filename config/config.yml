@@ -1,0 +1,13 @@
+# Database connection configuration
+databank:
+  databank_name: pokemon_db      # Name of the PostgreSQL database
+  schema: pokemon_schema         # Schema where all tables are stored
+  username: postgres             # Database username
+  password: secret123            # Database password
+  host: postgres_db              # Hostname or service name of the PostgreSQL container
+  port: 5432                     # PostgreSQL port
+
+# Pokémon data range to process
+pokemon_ids:
+  start_pokemon_id: 1           # Starting Pokémon ID to extract
+  end_pokemon_id: 20             # Ending Pokémon ID to extract

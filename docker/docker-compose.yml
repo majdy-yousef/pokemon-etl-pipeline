@@ -1,0 +1,49 @@
+---
+services:
+  postgres:
+    image: postgres:14.19-alpine3.21
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret123
+      POSTGRES_DB: pokemon_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ../sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - pokemon_net
+
+  pgadmin:
+    image: dpage/pgadmin4:9.9.0
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@pokemon.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "8081:80"
+    depends_on:
+      - postgres
+    networks:
+      - pokemon_net
+
+  pokemon_pipeline:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    depends_on:
+      - postgres
+    container_name: pokemon_pipeline_container
+    networks:
+      - pokemon_net
+    volumes:
+      - ../config/config.yml:/pipeline/config/config.yml
+      - ../logs/log.log:/pipeline/logs/log.log
+
+
+volumes:
+  postgres_data:
+
+networks:
+  pokemon_net:
