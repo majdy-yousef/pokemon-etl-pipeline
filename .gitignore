@@ -1,6 +1,12 @@
-Python cache
-pycache/
+# Python cache
+__pycache__/
 *.py[cod]
+.pytest_cache/
+.ruff_cache/
 
-PyCharm
+# Environment files
+.env
+docker/.env
+
+# PyCharm
 .idea/
