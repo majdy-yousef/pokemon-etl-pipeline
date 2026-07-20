@@ -2,8 +2,8 @@
 databank:
   databank_name: pokemon_db      # Name of the PostgreSQL database
   schema: pokemon_schema         # Schema where all tables are stored
-  username: postgres             # Database username
-  password: secret123            # Database password
+  username: null                 # Set via POSTGRES_USER environment variable
+  password: null                 # Set via POSTGRES_PASSWORD environment variable
   host: postgres_db              # Hostname or service name of the PostgreSQL container
   port: 5432                     # PostgreSQL port
 
