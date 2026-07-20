@@ -1,7 +1,10 @@
+import time
+
 import pandas as pd
 import requests
+
 from etl.exceptions import ExtractError
-import time
+
 
 class Extractor:
     def __init__(self, logger):
@@ -39,17 +42,12 @@ class Extractor:
             except Exception as e:
                 # If last retry attempt fails then log and raise ExtractError
                 if attempt == retries:
-                    self.logger.exception(
-                        f"Extract error after {retries} attempts: {e}"
-                    )
-                    raise ExtractError(
-                        f"Failed to fetch API resource: {url}"
-                    ) from e
+                    self.logger.exception(f"Extract error after {retries} attempts: {e}")
+                    raise ExtractError(f"Failed to fetch API resource: {url}") from e
 
                 # Log retry attempt (not final failure)
                 self.logger.warning(
-                    f"Request failed (attempt {attempt}/{retries}) "
-                    f"for URL: {url}. Retrying..."
+                    f"Request failed (attempt {attempt}/{retries}) for URL: {url}. Retrying..."
                 )
 
                 # Exponential backoff (wait longer with each retry)
@@ -75,10 +73,12 @@ class Extractor:
             # Fetch JSON data then convert API response into a structured DataFrame
             data = self.get_request(url)
 
-            return pd.DataFrame({
-                "type_id": list(range(1, data["count"] + 1)),
-                "type_name": [t["name"] for t in data["results"]],
-            })
+            return pd.DataFrame(
+                {
+                    "type_id": list(range(1, data["count"] + 1)),
+                    "type_name": [t["name"] for t in data["results"]],
+                }
+            )
 
         except Exception as e:
             # Log unexpected parsing/format issues and wrap in ExtractError
@@ -102,10 +102,12 @@ class Extractor:
             # Fetch JSON data then convert API response into a structured DataFrame
             data = self.get_request(url)
 
-            return pd.DataFrame({
-                "move_id": list(range(1, data["count"] + 1)),
-                "move_name": [t["name"] for t in data["results"]],
-            })
+            return pd.DataFrame(
+                {
+                    "move_id": list(range(1, data["count"] + 1)),
+                    "move_name": [t["name"] for t in data["results"]],
+                }
+            )
 
         except Exception as e:
             # Log unexpected parsing/format issues and wrap in ExtractError
@@ -129,16 +131,17 @@ class Extractor:
             # Fetch JSON data then convert API response into a structured DataFrame
             data = self.get_request(url)
 
-            return pd.DataFrame({
-                "ability_id": list(range(1, data["count"] + 1)),
-                "ability_name": [t["name"] for t in data["results"]],
-            })
+            return pd.DataFrame(
+                {
+                    "ability_id": list(range(1, data["count"] + 1)),
+                    "ability_name": [t["name"] for t in data["results"]],
+                }
+            )
 
         except Exception as e:
             # Log unexpected parsing/format issues and wrap in ExtractError
             self.logger.exception(f"Extract error: {e}")
             raise ExtractError("Failed to extract Pokémon abilities") from e
-
 
     def extract_pokemons(self, start_pokemon_id: int, end_pokemon_id: int) -> dict:
         """
@@ -161,7 +164,6 @@ class Extractor:
 
         # Loop through the requested Pokémon ID range
         for pok_id in range(start_pokemon_id, end_pokemon_id + 1):
-
             # Build URL for each Pokémon ID
             url = f"https://pokeapi.co/api/v2/pokemon/{pok_id}"
 
@@ -175,45 +177,53 @@ class Extractor:
                 continue
 
             # Extracting base stats
-            stats = {s['stat']['name']: s['base_stat'] for s in data['stats']}
+            stats = {s["stat"]["name"]: s["base_stat"] for s in data["stats"]}
 
             # Add Pokémon specifications (height, weight, stats, etc.)
-            specs_list.append({
-                "pokemon_id": data["id"],
-                "name": data["name"],
-                "base_experience": data["base_experience"],
-                "height": data["height"],
-                "weight": data["weight"],
-                **stats
-            })
+            specs_list.append(
+                {
+                    "pokemon_id": data["id"],
+                    "name": data["name"],
+                    "base_experience": data["base_experience"],
+                    "height": data["height"],
+                    "weight": data["weight"],
+                    **stats,
+                }
+            )
 
             # Add each Pokémon ability
-            abilities_list.extend([
-                {
-                    "pokemon_id": data["id"],
-                    "ability_name": a["ability"]["name"],
-                    "slot": a["slot"],
-                }
-                for a in data["abilities"]
-            ])
+            abilities_list.extend(
+                [
+                    {
+                        "pokemon_id": data["id"],
+                        "ability_name": a["ability"]["name"],
+                        "slot": a["slot"],
+                    }
+                    for a in data["abilities"]
+                ]
+            )
 
             # Add each Pokémon move
-            moves_list.extend([
-                {
-                    "pokemon_id": data["id"],
-                    "move_name": m["move"]["name"],
-                }
-                for m in data["moves"]
-            ])
+            moves_list.extend(
+                [
+                    {
+                        "pokemon_id": data["id"],
+                        "move_name": m["move"]["name"],
+                    }
+                    for m in data["moves"]
+                ]
+            )
 
             # Add each Pokémon type
-            types_list.extend([
-                {
-                    "pokemon_id": data["id"],
-                    "type_name": t["type"]["name"],
-                }
-                for t in data["types"]
-            ])
+            types_list.extend(
+                [
+                    {
+                        "pokemon_id": data["id"],
+                        "type_name": t["type"]["name"],
+                    }
+                    for t in data["types"]
+                ]
+            )
 
         # Convert collected lists into DataFrames
         specs_df = pd.DataFrame(specs_list)
@@ -222,10 +232,10 @@ class Extractor:
         types_df = pd.DataFrame(types_list)
 
         # Fix PostgreSQL column names
-        specs_df.rename(columns={
-            "special-attack": "special_attack",
-            "special-defense": "special_defense"
-        }, inplace=True)
+        specs_df.rename(
+            columns={"special-attack": "special_attack", "special-defense": "special_defense"},
+            inplace=True,
+        )
 
         # Return structured results
         return {

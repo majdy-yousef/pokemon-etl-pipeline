@@ -1,6 +1,7 @@
 import logging
-from pytz import timezone
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
 
 class Logger(logging.Logger):
     def __init__(self, name, log_file):
@@ -11,9 +12,7 @@ class Logger(logging.Logger):
 
         if not self.handlers:
             # Define a common log message format
-            formatter = logging.Formatter(
-                "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-            )
+            formatter = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 
             # File handler: logs all messages (DEBUG and above) to the log file
             file_handler = logging.FileHandler(log_file)
@@ -22,7 +21,7 @@ class Logger(logging.Logger):
             self.addHandler(file_handler)
 
         # Set timestamp to Berlin timezone for all log entries
-        berlin = timezone("Europe/Berlin")
+        berlin = ZoneInfo("Europe/Berlin")
         logging.Formatter.converter = lambda *args: datetime.now(berlin).timetuple()
 
     def separator(self):
