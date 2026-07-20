@@ -1,4 +1,4 @@
--- Pokémon Database Schema
+﻿-- Pokémon Database Schema
 -- Created for PokePipeline project
 -- Author: Majdy Yousef
 -- ==============================
@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS pokemons (
 -- Table: moves (All possible moves in the game)
 CREATE TABLE IF NOT EXISTS moves (
     move_id SERIAL PRIMARY KEY,            -- unique move ID
-    move_name VARCHAR(100) NOT NULL        -- name of the move
+    move_name VARCHAR(100) NOT NULL UNIQUE -- name of the move
 );
 
 
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS pokemon_moves (
 -- Table: abilities (Pokémon abilities like Overgrow, Blaze, etc.)
 CREATE TABLE IF NOT EXISTS abilities (
     ability_id SERIAL PRIMARY KEY,         -- unique ability ID
-    ability_name VARCHAR(100) NOT NULL     -- name of the ability
+    ability_name VARCHAR(100) NOT NULL UNIQUE -- name of the ability
 );
 
 -- Table: pokemon_abilities (Relationship between Pokémon and their abilities)
@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS pokemon_abilities (
 -- Table: types (Pokémon elemental types (Fire, Water, Grass, etc.)
 CREATE TABLE IF NOT EXISTS types (
     type_id SERIAL PRIMARY KEY,
-    type_name VARCHAR(50) NOT NULL
+    type_name VARCHAR(50) NOT NULL UNIQUE
 );
 
 -- Table: pokemon_types (Relationship between Pokémon and their types)

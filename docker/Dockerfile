@@ -18,18 +18,22 @@ WORKDIR /pipeline
 RUN python3 -m venv /venv
 ENV PATH="/venv/bin:$PATH"
 
-# Copy the requirements file into the container
-COPY ../requirements.txt .
-
-# Upgrade pip and install Python dependencies specified in requirements.txt
+# Install Poetry inside the virtual environment
 RUN pip install --upgrade pip && \
-    pip install --upgrade --no-cache-dir --no-compile -r requirements.txt
+    pip install --no-cache-dir poetry
 
-# Copy the pipline files into the working directory
-COPY ../ .
+# Copy dependency metadata first to improve Docker layer caching
+COPY pyproject.toml poetry.lock ./
+
+# Install runtime dependencies from Poetry without creating a nested virtual environment
+RUN poetry config virtualenvs.create false && \
+    poetry install --only main --no-root --no-interaction --no-ansi
+
+# Copy the pipeline files into the working directory
+COPY . .
 
 # Install the project as a Python package
-RUN pip install .
+RUN poetry install --only main --no-interaction --no-ansi
 
 # Production Stage
 FROM ubuntu:25.10
@@ -52,19 +56,19 @@ RUN groupadd mygroup && \
 # Set the working directory inside the container
 WORKDIR /pipeline
 
-# Copy the virtural environment and application files from the builing stage to the production stage
+# Copy the virtual environment and application files from the building stage to the production stage
 COPY --from=builder /venv /venv
 COPY --from=builder /pipeline /pipeline
 
 # Activate the virtual environment
 ENV PATH="/venv/bin:$PATH"
 
-# Change ownership of the /app directory to the new user then give the user read and write permissions for all files in /app
+# Change ownership of the /pipeline directory to the new user then give the user read and write permissions
 RUN chown -R myuser:mygroup /pipeline && \
     chmod -R u+rw /pipeline
 
 # Switch to user
 USER myuser
 
-# Run the Pipline
+# Run the Pipeline
 CMD ["python3","etl/pipeline.py"]
