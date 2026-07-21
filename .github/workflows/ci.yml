@@ -58,7 +58,7 @@ jobs:
         run: docker build -f docker/Dockerfile -t pokemon-etl-pipeline:ci .
 
       - name: Run Docker image vulnerability scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: pokemon-etl-pipeline:ci
           format: table

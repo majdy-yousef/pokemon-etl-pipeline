@@ -1,7 +1,9 @@
 # Pokémon ETL Pipeline
 
 [![CI](https://github.com/majdy-yousef/pokemon-etl-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/majdy-yousef/pokemon-etl-pipeline/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.13-blue)](https://www.python.org/downloads/release/python-3130/)
 [![Coverage](https://img.shields.io/badge/Coverage-93%25-brightgreen)](#testing)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-blue)](#changelog)
 
 A Dockerized Python ETL pipeline that extracts Pokémon data from the public PokeAPI, transforms nested JSON into relational tables, validates data quality, and loads the result into PostgreSQL.
 
@@ -280,6 +282,16 @@ logs/log.log
 
 The logger creates the log directory automatically if it does not exist. Timestamps use the `Europe/Berlin` timezone.
 
+## Changelog
+
+### v1.0.0
+
+Initial portfolio-ready release of the Pokémon ETL Pipeline.
+
+- Added modular Extract, Transform, Load, Config, Logger, and DataQualityValidator components.
+- Added PostgreSQL schema, SQLAlchemy loading, idempotent inserts, and transaction rollback coverage.
+- Added Docker Compose setup with PostgreSQL, pgAdmin, and application container.
+- Added unit tests, real PostgreSQL integration tests with Testcontainers, coverage reporting, and CI security scans.
 ## Author
 
 Majdy Yousef  
