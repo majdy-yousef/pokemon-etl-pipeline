@@ -1,11 +1,11 @@
-# PokÃƒÂ©mon ETL Pipeline
+# Pokémon ETL Pipeline
 
 [![CI](https://github.com/majdy-yousef/pokemon-etl-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/majdy-yousef/pokemon-etl-pipeline/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/Coverage-93%25-brightgreen)](#testing)
 
-A Dockerized Python ETL pipeline that extracts PokÃƒÂ©mon data from the public PokeAPI, transforms nested JSON into relational tables, validates data quality, and loads the result into PostgreSQL.
+A Dockerized Python ETL pipeline that extracts Pokémon data from the public PokeAPI, transforms nested JSON into relational tables, validates data quality, and loads the result into PostgreSQL.
 
-![PokÃƒÂ©mon ETL Pipeline Architecture](docs/assets/pokemon-etl-architecture.png)
+![Pokémon ETL Pipeline Architecture](docs/assets/pokemon-etl-architecture.png)
 
 ## What this project demonstrates
 
@@ -22,7 +22,7 @@ A Dockerized Python ETL pipeline that extracts PokÃƒÂ©mon data from the publ
 Main flow:
 
 1. Read configuration from `config/config.yml` and environment variables.
-2. Extract reference data and PokÃƒÂ©mon entity data from PokeAPI.
+2. Extract reference data and Pokémon entity data from PokeAPI.
 3. Validate required extracted columns.
 4. Transform nested API responses into pandas DataFrames.
 5. Map `type_name`, `move_name`, and `ability_name` to relational IDs.
@@ -153,7 +153,7 @@ This starts:
 
 - PostgreSQL on `localhost:5432`
 - pgAdmin on `http://localhost:8081`
-- the PokÃƒÂ©mon ETL application container
+- the Pokémon ETL application container
 
 Stop the stack:
 
@@ -192,7 +192,7 @@ Register the PostgreSQL server with:
 
 `DataQualityValidator` stops the pipeline when required data is missing or inconsistent:
 
-- extracted reference and PokÃƒÂ©mon DataFrames must contain required columns
+- extracted reference and Pokémon DataFrames must contain required columns
 - transformed relation tables must not contain null foreign keys
 - loaded row counts must be at least as high as the current batch size
 
@@ -202,13 +202,13 @@ Failed checks raise `DataQualityError`.
 
 | Table | Purpose |
 | --- | --- |
-| `pokemons` | Main PokÃƒÂ©mon records and base stats |
-| `types` | Lookup table for PokÃƒÂ©mon types |
-| `moves` | Lookup table for PokÃƒÂ©mon moves |
-| `abilities` | Lookup table for PokÃƒÂ©mon abilities |
-| `pokemon_types` | Many-to-many relation between PokÃƒÂ©mon and types |
-| `pokemon_moves` | Many-to-many relation between PokÃƒÂ©mon and moves |
-| `pokemon_abilities` | Many-to-many relation between PokÃƒÂ©mon and abilities |
+| `pokemons` | Main Pokémon records and base stats |
+| `types` | Lookup table for Pokémon types |
+| `moves` | Lookup table for Pokémon moves |
+| `abilities` | Lookup table for Pokémon abilities |
+| `pokemon_types` | Many-to-many relation between Pokémon and types |
+| `pokemon_moves` | Many-to-many relation between Pokémon and moves |
+| `pokemon_abilities` | Many-to-many relation between Pokémon and abilities |
 
 Example query:
 
