@@ -250,7 +250,7 @@ poetry run pip-audit
 
 Current local coverage is 93%.
 
-The integration tests use deterministic JSON fixtures for PokeAPI responses, so they do not require internet access or the real PokeAPI. PostgreSQL is not mocked: tests start a temporary `postgres:16-alpine` container with Testcontainers, execute `sql/schema.sql`, and verify real SQLAlchemy loading, constraints, foreign keys, transactions, rollback behavior, and idempotent `ON CONFLICT DO NOTHING` inserts.
+The integration tests simulate only the PokeAPI HTTP boundary by returning deterministic JSON fixtures. PostgreSQL is real: tests start a temporary `postgres:16-alpine` container with Testcontainers, execute the project's `sql/schema.sql`, and verify real SQLAlchemy loading, constraints, foreign keys, transactions, rollback behavior, and idempotent `ON CONFLICT DO NOTHING` inserts. No PostgreSQL, SQLAlchemy, loader, transaction, or SQL query behavior is mocked in these integration tests.
 
 Covered integration scenarios:
 
