@@ -1,4 +1,4 @@
-﻿# Pokémon ETL Pipeline
+# Pokémon ETL Pipeline
 
 [![CI](https://github.com/majdy-yousef/pokemon-etl-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/majdy-yousef/pokemon-etl-pipeline/actions/workflows/ci.yml)
 
@@ -14,7 +14,7 @@ A Dockerized Python ETL pipeline that extracts Pokémon data from the public Pok
 - transactional SQLAlchemy loading with idempotent inserts
 - data quality checks after extraction, transformation, and loading
 - Docker Compose setup with PostgreSQL, pgAdmin, and the ETL application
-- automated CI with Ruff, pytest, and Docker build
+- automated CI with Ruff, mypy, pytest, PostgreSQL integration tests, and Docker build
 
 ## Architecture
 
@@ -84,7 +84,7 @@ pokemon-etl-pipeline/
 
 ## Local Development
 
-Install dependencies:
+Prerequisites:`r`n`r`n- Poetry`r`n- Docker daemon for PostgreSQL integration tests`r`n`r`nInstall dependencies:
 
 ```bash
 poetry install
@@ -213,25 +213,32 @@ LIMIT 10;
 
 ## Testing
 
-Run all tests:
-
-```bash
-poetry run pytest -q
-```
-
 Run only unit tests:
 
 ```bash
 poetry run pytest tests/unit -q
 ```
 
-Run only integration tests:
+Run PostgreSQL integration tests:
 
 ```bash
 poetry run pytest tests/integration -q
 ```
 
-The integration tests mock external API and database boundaries, so they do not require live PokeAPI or PostgreSQL access.
+Run all tests:
+
+```bash
+poetry run pytest -q
+```
+
+The integration tests use deterministic JSON fixtures for PokeAPI responses, so they do not require internet access or the real PokeAPI. PostgreSQL is not mocked: tests start a temporary `postgres:16-alpine` container with Testcontainers, execute `sql/schema.sql`, and verify real SQLAlchemy loading, constraints, foreign keys, transactions, rollback behavior, and idempotent `ON CONFLICT DO NOTHING` inserts.
+
+Covered integration scenarios:
+
+- successful Extract -> Transform -> Load run into real PostgreSQL
+- idempotent repeated pipeline runs without duplicate rows
+- data-quality abort before invalid data is loaded
+- transaction rollback on a real database constraint failure
 
 ## Logging
 

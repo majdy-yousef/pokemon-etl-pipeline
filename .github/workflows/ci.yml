@@ -6,7 +6,7 @@ on:
 
 jobs:
   python-checks:
-    name: Lint, format, and test
+    name: Lint, type-check, and test
     runs-on: ubuntu-latest
 
     steps:
@@ -30,8 +30,14 @@ jobs:
       - name: Check Ruff formatting
         run: poetry run ruff format . --check
 
-      - name: Run tests
-        run: poetry run pytest -q
+      - name: Run mypy type checking
+        run: poetry run mypy etl
+
+      - name: Run unit tests
+        run: poetry run pytest tests/unit -q
+
+      - name: Run PostgreSQL integration tests
+        run: poetry run pytest tests/integration -q
 
   docker-build:
     name: Docker build

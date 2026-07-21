@@ -1,4 +1,4 @@
-﻿-- Pokémon Database Schema
+-- Pokémon Database Schema
 -- Created for PokePipeline project
 -- Author: Majdy Yousef
 -- ==============================

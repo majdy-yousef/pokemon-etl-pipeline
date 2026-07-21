@@ -18,7 +18,11 @@ dependencies = [
 [dependency-groups]
 dev = [
   "pytest>=8.4.1,<9.0.0",
-  "ruff>=0.12.4,<0.13.0"
+  "ruff>=0.12.4,<0.13.0",
+  "testcontainers[postgres] (>=4.8,<5)",
+  "mypy (>=1.17.0,<2.0.0)",
+  "types-pyyaml (>=6.0.12)",
+  "types-requests (>=2.32.0)"
 ]
 
 [tool.poetry]
@@ -39,6 +43,11 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B"]
+
+[tool.pytest.ini_options]
+markers = [
+  "integration: tests that use a real PostgreSQL database through Testcontainers"
+]
 
 [build-system]
 requires = ["poetry-core"]

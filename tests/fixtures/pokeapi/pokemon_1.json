@@ -1,0 +1,24 @@
+{
+  "id": 1,
+  "name": "bulbasaur",
+  "base_experience": 64,
+  "height": 7,
+  "weight": 69,
+  "stats": [
+    {"stat": {"name": "hp"}, "base_stat": 45},
+    {"stat": {"name": "attack"}, "base_stat": 49},
+    {"stat": {"name": "defense"}, "base_stat": 49},
+    {"stat": {"name": "special-attack"}, "base_stat": 65},
+    {"stat": {"name": "special-defense"}, "base_stat": 65},
+    {"stat": {"name": "speed"}, "base_stat": 45}
+  ],
+  "abilities": [{"ability": {"name": "overgrow"}, "slot": 1}],
+  "moves": [
+    {"move": {"name": "tackle"}},
+    {"move": {"name": "vine-whip"}}
+  ],
+  "types": [
+    {"type": {"name": "grass"}},
+    {"type": {"name": "poison"}}
+  ]
+}
