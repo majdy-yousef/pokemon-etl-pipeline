@@ -17,9 +17,7 @@ def extracted_data():
         ),
         "types_df": pd.DataFrame({"pokemon_id": [7], "type_name": ["water"]}),
         "moves_df": pd.DataFrame({"pokemon_id": [7], "move_name": ["water-gun"]}),
-        "abilities_df": pd.DataFrame(
-            {"pokemon_id": [7], "ability_name": ["torrent"], "slot": [1]}
-        ),
+        "abilities_df": pd.DataFrame({"pokemon_id": [7], "ability_name": ["torrent"], "slot": [1]}),
     }
 
     return ref, poke
