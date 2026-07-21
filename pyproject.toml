@@ -3,13 +3,13 @@ name = "pokemon-etl-pipeline"
 version = "1.0.0"
 description = "ETL pipeline for Pokemon data"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<4.0"
 authors = [
   { name = "Majdy Yousef" }
 ]
 dependencies = [
   "pandas~=2.3.3",
-  "requests~=2.32.5",
+  "requests>=2.33.0,<3.0.0",
   "sqlalchemy~=2.0.44",
   "pyyaml~=6.0.3",
   "psycopg2-binary~=2.9.11"
@@ -17,14 +17,15 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "pytest>=8.4.1,<9.0.0",
+  "pytest>=9.0.3,<10.0.0",
   "ruff>=0.12.4,<0.13.0",
   "testcontainers[postgres] (>=4.8,<5)",
   "mypy (>=1.17.0,<2.0.0)",
   "types-pyyaml (>=6.0.12)",
   "types-requests (>=2.32.0)",
   "pandas-stubs (>=2.3.0)",
-  "pytest-cov (>=6.0,<8)"
+  "pytest-cov (>=6.0,<8)",
+  "pip-audit (>=2.7,<3)"
 ]
 
 [tool.poetry]
