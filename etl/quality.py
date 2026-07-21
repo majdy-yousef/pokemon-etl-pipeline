@@ -7,7 +7,8 @@ class DataQualityValidator:
     def __init__(self, logger):
         self.logger = logger
 
-    def require_columns(self, df: pd.DataFrame, table_name: str, columns: set[str]) -> None:
+    @staticmethod
+    def require_columns(df: pd.DataFrame, table_name: str, columns: set[str]) -> None:
         missing_columns = columns - set(df.columns)
         if missing_columns:
             # Missing columns break downstream joins or inserts.
