@@ -10,3 +10,5 @@ docker/.env
 
 # PyCharm
 .idea/
+.coverage
+htmlcov/

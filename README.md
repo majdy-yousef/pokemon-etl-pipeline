@@ -1,6 +1,7 @@
 # Pokémon ETL Pipeline
 
 [![CI](https://github.com/majdy-yousef/pokemon-etl-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/majdy-yousef/pokemon-etl-pipeline/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/badge/Coverage-93%25-brightgreen)](#testing)
 
 A Dockerized Python ETL pipeline that extracts Pokémon data from the public PokeAPI, transforms nested JSON into relational tables, validates data quality, and loads the result into PostgreSQL.
 
@@ -14,7 +15,7 @@ A Dockerized Python ETL pipeline that extracts Pokémon data from the public Pok
 - transactional SQLAlchemy loading with idempotent inserts
 - data quality checks after extraction, transformation, and loading
 - Docker Compose setup with PostgreSQL, pgAdmin, and the ETL application
-- automated CI with Ruff, mypy, pytest, PostgreSQL integration tests, and Docker build
+- automated CI with Ruff, mypy, pytest, coverage reporting, PostgreSQL integration tests, and Docker build
 
 ## Architecture
 
@@ -62,6 +63,7 @@ pokemon-etl-pipeline/
 +-- sql/schema.sql
 +-- tests/
 |   +-- conftest.py
+|   +-- fixtures/pokeapi/
 |   +-- integration/
 |   +-- unit/
 +-- pyproject.toml
@@ -80,11 +82,19 @@ pokemon-etl-pipeline/
 - Docker and Docker Compose
 - Poetry
 - pytest
+- pytest-cov
+- Testcontainers for Python
 - Ruff
+- mypy
 
 ## Local Development
 
-Prerequisites:`r`n`r`n- Poetry`r`n- Docker daemon for PostgreSQL integration tests`r`n`r`nInstall dependencies:
+Prerequisites:
+
+- Poetry
+- Docker daemon for PostgreSQL integration tests
+
+Install dependencies:
 
 ```bash
 poetry install
@@ -95,7 +105,10 @@ Run checks locally:
 ```bash
 poetry run ruff check .
 poetry run ruff format . --check
-poetry run pytest -q
+poetry run mypy etl
+poetry run pytest tests/unit -q
+poetry run pytest tests/integration -q
+poetry run pytest --cov=etl --cov-report=term-missing
 ```
 
 Format code:
@@ -225,11 +238,13 @@ Run PostgreSQL integration tests:
 poetry run pytest tests/integration -q
 ```
 
-Run all tests:
+Run all tests with coverage:
 
 ```bash
-poetry run pytest -q
+poetry run pytest --cov=etl --cov-report=term-missing
 ```
+
+Current local coverage is 93%.
 
 The integration tests use deterministic JSON fixtures for PokeAPI responses, so they do not require internet access or the real PokeAPI. PostgreSQL is not mocked: tests start a temporary `postgres:16-alpine` container with Testcontainers, execute `sql/schema.sql`, and verify real SQLAlchemy loading, constraints, foreign keys, transactions, rollback behavior, and idempotent `ON CONFLICT DO NOTHING` inserts.
 
@@ -248,7 +263,7 @@ Logs are written to:
 logs/log.log
 ```
 
-Timestamps use the `Europe/Berlin` timezone.
+The logger creates the log directory automatically if it does not exist. Timestamps use the `Europe/Berlin` timezone.
 
 ## Author
 

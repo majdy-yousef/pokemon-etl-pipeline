@@ -39,6 +39,9 @@ jobs:
       - name: Run PostgreSQL integration tests
         run: poetry run pytest tests/integration -q
 
+      - name: Run coverage report
+        run: poetry run pytest --cov=etl --cov-report=term-missing
+
   docker-build:
     name: Docker build
     runs-on: ubuntu-latest
